@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متابعة الإمامة والأذان</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #14532d;
+      --primary-light: #166534;
+      --accent: #b45309;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --done-bg: #16a34a;
+      --done-text: #ffffff;
+      --not-done-bg: #dc2626;
+      --not-done-text: #ffffff;
+      --empty-bg: #0f172a;
+      --empty-text: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(20, 83, 45, 0.18);
+      margin-bottom: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #eab308;
+      color: #1e293b;
+      border-color: #eab308;
+    }
+
+    .week-bar {
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.16);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .week-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .week-select-wrap {
+      flex: 1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .week-select-wrap select {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .week-range-banner {
+      background: #854d0e;
+      color: #fef9c3;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .legend-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .swatch.done { background: var(--done-bg); }
+    .swatch.not-done { background: var(--not-done-bg); }
+    .swatch.empty { background: var(--empty-bg); }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    .section-head {
+      background: #92400e;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .section-head.adhan-head {
+      background: #14532d;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 460px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #7c2d12;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .adhan-head + .table-wrap th {
+      background: #166534;
+    }
+
+    .day-cell {
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.35;
+      white-space: nowrap;
+      width: 78px;
+    }
+
+    .day-date {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .shift-cell {
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.12s ease;
+      min-width: 96px;
+    }
+
+    .shift-cell:hover {
+      filter: brightness(0.97);
+    }
+
+    .name-line {
+      display: block;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (min-width: 640px) {
+      .name-line {
+        font-size: 13px;
+      }
+    }
+
+    .cell-neutral {
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .cell-done {
+      background: var(--done-bg);
+      color: var(--done-text);
+    }
+
+    .cell-not-done {
+      background: var(--not-done-bg);
+      color: var(--not-done-text);
+    }
+
+    .cell-empty {
+      background: var(--empty-bg);
+      color: var(--empty-text);
+      cursor: default;
+    }
+
+    .sub-pill {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .edit-grid {
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .edit-row {
+      display: grid;
+      grid-template-columns: 95px repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+
+    .edit-row input {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-green { background: #15803d; color: #fff; }
+    .btn-amber { background: #b45309; color: #fff; }
+    .btn-slate { background: #334155; color: #fff; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .modal-box p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .modal-box input, .modal-box textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      .header-card .nav-tabs,
+      .header-card .week-controls,
+      .btn-light,
+      .legend-card,
+      .report-actions {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .section-card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header-card">
+      <div class="header-top">
+        <div class="title-group">
+          <h1>متابعة الإمامة والأذان</h1>
+          <div class="status-badge">
+            <span class="dot"></span>
+            <span id="syncStatusText">متصل بقاعدة البيانات الفورية</span>
+          </div>
+        </div>
+        <button class="btn btn-light" type="button" onclick="openConfigModal()">إعدادات الربط</button>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="tab-track" type="button" onclick="setMode('track')">المتابعة</button>
+        <button class="tab-btn" id="tab-edit" type="button" onclick="setMode('edit')">تعديل الجدول</button>
+        <button class="tab-btn" id="tab-report" type="button" onclick="setMode('report')">التقرير الأسبوعي</button>
+      </div>
+
+      <div class="week-bar">
+        <div class="week-controls">
+          <button class="btn btn-light" type="button" onclick="shiftWeek(-1)">&lt;</button>
+          <div class="week-select-wrap">
+            <span>بداية الأسبوع (السبت):</span>
+            <select id="weekStartSelect" onchange="onSelectWeek(this.value)"></select>
+          </div>
+          <button class="btn btn-light" type="button" onclick="shiftWeek(1)">&gt;</button>
+        </div>
+        <div class="week-range-banner" id="weekRangeBanner"></div>
+      </div>
+    </div>
+
+    <div class="legend-card" id="legendCard">
+      <div class="legend-items">
+        <span class="chip"><span class="swatch done"></span> تم</span>
+        <span class="chip"><span class="swatch not-done"></span> لم يتم (اضغط للبديل)</span>
+        <span class="chip"><span class="swatch empty"></span> فارغ</span>
+      </div>
+      <div style="color: var(--muted); font-size: 12px;">
+        اضغط على الخانة لتبديل الحالة، وعند تحويلها للأحمر يظهر البديل
+      </div>
+    </div>
+
+    <div id="mainContent"></div>
+  </div>
+
+  <!-- Substitute Modal -->
+  <div class="modal-backdrop" id="subModal">
+    <div class="modal-box">
+      <h3 id="subModalTitle">تسجيل البديل</h3>
+      <p id="subModalSubtitle">تم تسجيل الخانة كـ (لم يتم). أدخل اسم البديل إن وجد:</p>
+      <input type="text" id="subInput" placeholder="اكتب اسم البديل (مثال: أحمد علي)" />
+      <div class="modal-actions">
+        <button class="btn btn-slate" type="button" onclick="closeSubModal()">إغلاق</button>
+        <button class="btn btn-green" type="button" onclick="markCellDoneFromModal()">تحويل إلى تم</button>
+        <button class="btn btn-amber" type="button" onclick="saveSubstitute()">حفظ البديل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Config Modal -->
+  <div class="modal-backdrop" id="configModal">
+    <div class="modal-box">
+      <h3>إعدادات Firebase Realtime Database</h3>
+      <p>رابط قاعدة البيانات مضبوط مسبقاً، ويمكنك تحديثه أو لصق كائن الإعدادات هنا:</p>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">رابط قاعدة البيانات (databaseURL)</label>
+      <input type="text" id="dbUrlInput" />
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">بيانات المشروع (JSON اختياري)</label>
+      <textarea id="firebaseJsonInput" rows="4" placeholder='{"apiKey":"...","projectId":"masjed-5046f"}'></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-slate" type="button" onclick="closeConfigModal()">إلغاء</button>
+        <button class="btn btn-green" type="button" onclick="saveConfigModal()">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+    const IMAMAH_PRAYERS = ["الفجر", "المغرب", "العشاء"];
+    const ADHAN_PRAYERS = ["الفجر", "الظهر", "العصر", "المغرب", "العشاء"];
+
+    const DEFAULT_DB_URL = "https://masjed-5046f-default-rtdb.europe-west1.firebasedatabase.app/";
+
+    const DEFAULT_SCHEDULE = {
+      imamah: {
+        "الفجر": {
+          "السبت": "محمد أشرف",
+          "الأحد": "محمود نبيل",
+          "الاثنين": "الدكتور",
+          "الثلاثاء": "محمد أشرف",
+          "الأربعاء": "محمود نبيل",
+          "الخميس": "أحمد علي",
+          "الجمعة": "ياسر"
+        },
+        "المغرب": {
+          "السبت": "نشأت",
+          "الأحد": "محمد عبد المنعم",
+          "الاثنين": "نشأت",
+          "الثلاثاء": "محمود نبيل",
+          "الأربعاء": "محمود نبيل",
+          "الخميس": "عبد السلام",
+          "الجمعة": "عبد السلام"
+        },
+        "العشاء": {
+          "السبت": "نشأت",
+          "الأحد": "الشيخ نشأت",
+          "الاثنين": "الشيخ نشأت",
+          "الثلاثاء": "الشيخ نشأت",
+          "الأربعاء": "نشأت",
+          "الخميس": "حازم",
+          "الجمعة": "محمود نبيل"
+        }
+      },
+      adhan: {
+        "الفجر": {
+          "السبت": "",
+          "الأحد": "",
+          "الاثنين": "أحمد طارق",
+          "الثلاثاء": "",
+          "الأربعاء": "أحمد طارق",
+          "الخميس": "أحمد علي",
+          "الجمعة": ""
+        },
+        "الظهر": {
+          "السبت": "أحمد عبد المنعم",
+          "الأحد": "",
+          "الاثنين": "",
+          "الثلاثاء": "",
+          "الأربعاء": "",
+          "الخميس": "",
+          "الجمعة": ""
+        },
+        "العصر": {
+          "السبت": "محمود نبيل",
+          "الأحد": "عبد السلام",
+          "الاثنين": "",
+          "الثلاثاء": "",
+          "الأربعاء": "أحمد طارق",
+          "الخميس": "عبد السلام",
+          "الجمعة": "عبد السلام"
+        },
+        "المغرب": {
+          "السبت": "عبد الله وليد",
+          "الأحد": "سيف",
+          "الاثنين": "نشأت",
+          "الثلاثاء": "محمد حسين",
+          "الأربعاء": "نشأت",
+          "الخميس": "أحمد حسين",
+          "الجمعة": "أحمد طارق"
+        },
+        "العشاء": {
+          "السبت": "نشأت",
+          "الأحد": "مروان",
+          "الاثنين": "نشأت",
+          "الثلاثاء": "أحمد عبد المنعم",
+          "الأربعاء": "نشأت",
+          "الخميس": "حاتم",
+          "الجمعة": "حامد"
+        }
+      }
+    };
+
+    const MONTHS_AR = [
+      "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+      "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+    ];
+
+    function toArabicDigits(str) {
+      return String(str).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+    }
+
+    function formatIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseIsoDate(isoStr) {
+      const [y, m, d] = isoStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getSaturdayOfDate(dateObj) {
+      const copy = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = copy.getDay();
+      const diff = (day + 1) % 7;
+      copy.setDate(copy.getDate() - diff);
+      return copy;
+    }
+
+    function formatShortSlash(dateObj) {
+      return `${dateObj.getDate()}/${dateObj.getMonth() + 1}`;
+    }
+
+    function formatFullArabicDate(dateObj) {
+      const dayNum = toArabicDigits(dateObj.getDate());
+      const monthName = MONTHS_AR[dateObj.getMonth()];
+      const yearNum = toArabicDigits(dateObj.getFullYear());
+      return `${dayNum} ${monthName} ${yearNum}`;
+    }
+
+    const STORAGE_KEY = "masjid_tracker_state_v2";
+    const CONFIG_KEY = "masjid_tracker_firebase_config_v2";
+
+    let state = loadLocalState();
+    let fbConfig = loadFirebaseConfig();
+    let activeModalCell = null;
+
+    function loadFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (raw) {
+          return { dbUrl: DEFAULT_DB_URL, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      return { dbUrl: DEFAULT_DB_URL, firebaseJson: "" };
+    }
+
+    function saveFirebaseConfigToStorage() {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(fbConfig));
+    }
+
+    function loadLocalState() {
+      const defaultWeekStart = formatIsoDate(getSaturdayOfDate(new Date(2026, 11, 14)));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            mode: parsed.mode || "track",
+            weekStart: parsed.weekStart || defaultWeekStart,
+            schedule: parsed.schedule ? mergeSchedule(DEFAULT_SCHEDULE, parsed.schedule) : structuredClone(DEFAULT_SCHEDULE),
+            weeks: parsed.weeks || {}
+          };
+        }
+      } catch (e) {}
+      return {
+        mode: "track",
+        weekStart: defaultWeekStart,
+        schedule: structuredClone(DEFAULT_SCHEDULE),
+        weeks: {}
+      };
+    }
+
+    function mergeSchedule(base, incoming) {
+      const out = structuredClone(base);
+      for (const sec of ["imamah", "adhan"]) {
+        if (!incoming[sec]) continue;
+        for (const prayer of Object.keys(out[sec])) {
+          if (!incoming[sec][prayer]) continue;
+          for (const day of DAYS) {
+            if (typeof incoming[sec][prayer][day] === "string") {
+              out[sec][prayer][day] = incoming[sec][prayer][day];
+            }
+          }
+        }
+      }
+      return out;
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      syncToRealtimeDatabase();
+    }
+
+    async function syncToRealtimeDatabase() {
+      const baseUrl = (fbConfig.dbUrl || DEFAULT_DB_URL).trim().replace(/\/+$/, "");
+      if (!baseUrl) return;
+      try {
+        await fetch(`${baseUrl}/masjidTracker.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            updatedAt: new Date().toISOString(),
+            schedule: state.schedule,
+            weeks: state.weeks
+          })
+        });
+        document.getElementById("syncStatusText").textContent = "متصل بقاعدة البيانات الفورية";
+      } catch (err) {
+        document.getElementById("syncStatusText").textContent = "محفوظ محلياً (جاري إعادة المزامنة)";
+      }
+    }
+
+    async function pullFromRealtimeDatabase() {
+      const baseUrl = (fbConfig.dbUrl || DEFAULT_DB_URL).trim().replace(/\/+$/, "");
+      if (!baseUrl) return;
+      try {
+        const res = await fetch(`${baseUrl}/masjidTracker.json`);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && typeof remote === "object") {
+          if (remote.schedule) {
+            state.schedule = mergeSchedule(DEFAULT_SCHEDULE, remote.schedule);
+          }
+          if (remote.weeks && typeof remote.weeks === "object") {
+            state.weeks = { ...state.weeks, ...remote.weeks };
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          document.getElementById("syncStatusText").textContent = "متصل بقاعدة البيانات الفورية";
+          renderAll();
+        }
+      } catch (err) {
+        document.getElementById("syncStatusText").textContent = "محفوظ محلياً";
+      }
+    }
+
+    function getWeekEntries(weekKey) {
+      if (!state.weeks[weekKey]) {
+        state.weeks[weekKey] = {};
+      }
+      return state.weeks[weekKey];
+    }
+
+    function getCellRecord(weekKey, section, prayer, day) {
+      const weekObj = getWeekEntries(weekKey);
+      const key = `${section}__${prayer}__${day}`;
+      return weekObj[key] || { status: "neutral", substitute: "" };
+    }
+
+    function setCellRecord(weekKey, section, prayer, day, record) {
+      const weekObj = getWeekEntries(weekKey);
+      const key = `${section}__${prayer}__${day}`;
+      weekObj[key] = record;
+      persistState();
+    }
+
+    function populateWeekSelector() {
+      const select = document.getElementById("weekStartSelect");
+      const currentStart = parseIsoDate(state.weekStart);
+      const options = [];
+      for (let offset = -4; offset <= 8; offset++) {
+        const d = new Date(currentStart);
+        d.setDate(d.getDate() + offset * 7);
+        const sat = getSaturdayOfDate(d);
+        options.push(formatIsoDate(sat));
+      }
+      const uniqueSorted = [...new Set(options)].sort();
+      select.innerHTML = uniqueSorted
+        .map((iso) => {
+          const dt = parseIsoDate(iso);
+          const label = `${String(dt.getDate()).padStart(2, "0")}/${String(dt.getMonth() + 1).padStart(2, "0")}/${dt.getFullYear()}`;
+          return `<option value="${iso}" ${iso === state.weekStart ? "selected" : ""}>${label}</option>`;
+        })
+        .join("");
+
+      const satDate = parseIsoDate(state.weekStart);
+      const friDate = new Date(satDate);
+      friDate.setDate(friDate.getDate() + 6);
+      document.getElementById("weekRangeBanner").textContent =
+        `من ${formatFullArabicDate(satDate)} إلى ${formatFullArabicDate(friDate)}`;
+    }
+
+    function shiftWeek(deltaWeeks) {
+      const current = parseIsoDate(state.weekStart);
+      current.setDate(current.getDate() + deltaWeeks * 7);
+      state.weekStart = formatIsoDate(getSaturdayOfDate(current));
+      persistState();
+      renderAll();
+    }
+
+    function onSelectWeek(isoValue) {
+      state.weekStart = formatIsoDate(getSaturdayOfDate(parseIsoDate(isoValue)));
+      persistState();
+      renderAll();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      persistState();
+      renderAll();
+    }
+
+    function handleCellClick(section, prayer, day) {
+      const assignedName = (state.schedule[section]?.[prayer]?.[day] || "").trim();
+      if (!assignedName) return;
+
+      const rec = getCellRecord(state.weekStart, section, prayer, day);
+      if (rec.status === "neutral") {
+        setCellRecord(state.weekStart, section, prayer, day, {
+          status: "done",
+          substitute: ""
+        });
+        renderAll();
+      } else if (rec.status === "done") {
+        setCellRecord(state.weekStart, section, prayer, day, {
+          status: "not_done",
+          substitute: rec.substitute || ""
+        });
+        renderAll();
+        openSubModal(section, prayer, day, assignedName, rec.substitute || "");
+      } else if (rec.status === "not_done") {
+        openSubModal(section, prayer, day, assignedName, rec.substitute || "");
+      }
+    }
+
+    function openSubModal(section, prayer, day, assignedName, currentSub) {
+      activeModalCell = { section, prayer, day, assignedName };
+      const secTitle = section === "imamah" ? "الإمامة" : "الأذان";
+      document.getElementById("subModalTitle").textContent = `بديل ${secTitle} — ${prayer} (${day})`;
+      document.getElementById("subModalSubtitle").textContent =
+        `الأساسي: ${assignedName} — الحالة: لم يتم. أدخل أو عدّل اسم البديل:`;
+      document.getElementById("subInput").value = currentSub || "";
+      document.getElementById("subModal").classList.add("open");
+      setTimeout(() => document.getElementById("subInput").focus(), 50);
+    }
+
+    function closeSubModal() {
+      document.getElementById("subModal").classList.remove("open");
+      activeModalCell = null;
+    }
+
+    function saveSubstitute() {
+      if (!activeModalCell) return;
+      const subName = document.getElementById("subInput").value.trim();
+      setCellRecord(state.weekStart, activeModalCell.section, activeModalCell.prayer, activeModalCell.day, {
+        status: "not_done",
+        substitute: subName
+      });
+      closeSubModal();
+      renderAll();
+    }
+
+    function markCellDoneFromModal() {
+      if (!activeModalCell) return;
+      setCellRecord(state.weekStart, activeModalCell.section, activeModalCell.prayer, activeModalCell.day, {
+        status: "done",
+        substitute: ""
+      });
+      closeSubModal();
+      renderAll();
+    }
+
+    function renderScheduleTableCard({ title, section, prayers, headClass, weekKey, isReport }) {
+      const satDate = parseIsoDate(weekKey);
+      const rowsHtml = DAYS.map((dayName, idx) => {
+        const dayDate = new Date(satDate);
+        dayDate.setDate(dayDate.getDate() + idx);
+        const dateLabel = formatShortSlash(dayDate);
+
+        const cellsHtml = prayers.map((prayer) => {
+          const personName = (state.schedule[section]?.[prayer]?.[dayName] || "").trim();
+          if (!personName) {
+            return `<td class="shift-cell cell-empty"><span class="name-line">—</span></td>`;
+          }
+
+          const rec = getCellRecord(weekKey, section, prayer, dayName);
+          let cls = "cell-neutral";
+          let extraBadge = "";
+
+          if (rec.status === "done") {
+            cls = "cell-done";
+          } else if (rec.status === "not_done") {
+            cls = "cell-not-done";
+            const subLabel = rec.substitute ? `البديل: ${rec.substitute}` : "لم يتم (اضغط للبديل)";
+            extraBadge = `<span class="sub-pill">${escapeHtml(subLabel)}</span>`;
+          }
+
+          return `
+            <td class="shift-cell ${cls}" onclick="handleCellClick('${section}', '${prayer}', '${dayName}')">
+              <span class="name-line">${escapeHtml(personName)}</span>
+              ${extraBadge}
+            </td>
+          `;
+        }).join("");
+
+        return `
+          <tr>
+            <td class="day-cell">
+              ${dayName}
+              <span class="day-date">${dateLabel}</span>
+            </td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join("");
+
+      const headersHtml = prayers.map((p) => `<th>${p}</th>`).join("");
+
+      return `
+        <div class="section-card">
+          <div class="section-head ${headClass}">
+            <span>${title}</span>
+            <span>${isReport ? "تقرير الأسبوع" : "من السبت إلى الجمعة"}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  ${headersHtml}
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEditView() {
+      const buildSectionEditor = (title, section, prayers) => {
+        const dayRows = DAYS.map((day) => {
+          const inputs = prayers.map((prayer) => {
+            const val = state.schedule[section]?.[prayer]?.[day] || "";
+            return `
+              <input
+                type="text"
+                value="${escapeAttr(val)}"
+                placeholder="${prayer}"
+                onchange="updateScheduleName('${section}', '${prayer}', '${day}', this.value)"
+              />
+            `;
+          }).join("");
+
+          return `
+            <div class="edit-row">
+              <strong>${day}</strong>
+              ${inputs}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="section-card">
+            <div class="section-head ${section === "adhan" ? "adhan-head" : ""}">
+              <span>تعديل ${title} (${prayers.join(" - ")})</span>
+              <span style="font-size:12px;">اترك الخانة فارغة لتظهر سوداء</span>
+            </div>
+            <div class="edit-grid">${dayRows}</div>
+          </div>
+        `;
+      };
+
+      return `
+        ${buildSectionEditor("جدول الإمامة", "imamah", IMAMAH_PRAYERS)}
+        ${buildSectionEditor("جدول الأذان", "adhan", ADHAN_PRAYERS)}
+      `;
+    }
+
+    function updateScheduleName(section, prayer, day, value) {
+      state.schedule[section][prayer][day] = value.trim();
+      persistState();
+    }
+
+    function computeStats(weekKey) {
+      let doneCount = 0;
+      let notDoneCount = 0;
+      const substitutes = [];
+
+      const groups = [
+        { label: "الإمامة", section: "imamah", prayers: IMAMAH_PRAYERS },
+        { label: "الأذان", section: "adhan", prayers: ADHAN_PRAYERS }
+      ];
+
+      for (const g of groups) {
+        for (const day of DAYS) {
+          for (const prayer of g.prayers) {
+            const person = (state.schedule[g.section]?.[prayer]?.[day] || "").trim();
+            if (!person) continue;
+            const rec = getCellRecord(weekKey, g.section, prayer, day);
+            if (rec.status === "done") doneCount++;
+            if (rec.status === "not_done") {
+              notDoneCount++;
+              substitutes.push({
+                group: g.label,
+                day,
+                prayer,
+                original: person,
+                substitute: rec.substitute || "لم يُذكر"
+              });
+            }
+          }
+        }
+      }
+      return { doneCount, notDoneCount, substitutes };
+    }
+
+    function renderReportView() {
+      const stats = computeStats(state.weekStart);
+      const subsListHtml = stats.substitutes.length
+        ? `<ul style="margin:8px 0 0;padding-right:20px;font-size:13px;">` +
+          stats.substitutes.map((s) =>
+            `<li style="margin-bottom:4px;"><strong>${s.group} — ${s.day} (${s.prayer}):</strong> الأساسي (${escapeHtml(s.original)}) — البديل: <strong>${escapeHtml(s.substitute)}</strong></li>`
+          ).join("") +
+          `</ul>`
+        : `<p style="margin:6px 0 0;font-size:13px;color:var(--muted);">لا توجد خانات (لم يتم) مسجلة في هذا الأسبوع.</p>`;
+
+      return `
+        <div class="section-card">
+          <div class="report-actions">
+            <button class="btn btn-green" type="button" onclick="window.print()">طباعة التقرير</button>
+            <button class="btn btn-amber" type="button" onclick="exportCsv()">تصدير Excel (CSV)</button>
+            <button class="btn btn-slate" type="button" onclick="shareWhatsApp()">مشاركة واتساب</button>
+          </div>
+          <div style="padding:12px 14px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;">
+            <span class="chip"><span class="swatch done"></span> إجمالي (تم): <strong>${stats.doneCount}</strong></span>
+            <span class="chip"><span class="swatch not-done"></span> إجمالي (لم يتم): <strong>${stats.notDoneCount}</strong></span>
+          </div>
+          <div style="padding:0 14px 14px;">
+            <strong style="font-size:14px;">سجل البدلاء وحالات (لم يتم):</strong>
+            ${subsListHtml}
+          </div>
+        </div>
+        ${renderScheduleTableCard({
+          title: "جدول الإمامة",
+          section: "imamah",
+          prayers: IMAMAH_PRAYERS,
+          headClass: "",
+          weekKey: state.weekStart,
+          isReport: true
+        })}
+        ${renderScheduleTableCard({
+          title: "جدول الأذان",
+          section: "adhan",
+          prayers: ADHAN_PRAYERS,
+          headClass: "adhan-head",
+          weekKey: state.weekStart,
+          isReport: true
+        })}
+      `;
+    }
+
+    function exportCsv() {
+      const rows = [["القسم", "اليوم", "الصلاة", "المسؤول", "الحالة", "البديل"]];
+      const groups = [
+        { label: "الإمامة", section: "imamah", prayers: IMAMAH_PRAYERS },
+        { label: "الأذان", section: "adhan", prayers: ADHAN_PRAYERS }
+      ];
+      for (const g of groups) {
+        for (const day of DAYS) {
+          for (const prayer of g.prayers) {
+            const person = (state.schedule[g.section]?.[prayer]?.[day] || "").trim();
+            if (!person) continue;
+            const rec = getCellRecord(state.weekStart, g.section, prayer, day);
+            const statusAr = rec.status === "done" ? "تم" : rec.status === "not_done" ? "لم يتم" : "غير محدد";
+            rows.push([g.label, day, prayer, person, statusAr, rec.substitute || ""]);
+          }
+        }
+      }
+      const csvContent = "﻿" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("
+");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `report-${state.weekStart}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function shareWhatsApp() {
+      const satDate = parseIsoDate(state.weekStart);
+      const friDate = new Date(satDate);
+      friDate.setDate(friDate.getDate() + 6);
+      const stats = computeStats(state.weekStart);
+
+      let text = `تقرير متابعة الإمامة والأذان
+من ${formatFullArabicDate(satDate)} إلى ${formatFullArabicDate(friDate)}
+`;
+      text += `تم: ${stats.doneCount} | لم يتم: ${stats.notDoneCount}
+`;
+      if (stats.substitutes.length) {
+        text += `
+البدلاء:
+`;
+        stats.substitutes.forEach((s) => {
+          text += `- ${s.group} ${s.day} (${s.prayer}): ${s.original} -> البديل: ${s.substitute}
+`;
+        });
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function openConfigModal() {
+      document.getElementById("dbUrlInput").value = fbConfig.dbUrl || DEFAULT_DB_URL;
+      document.getElementById("firebaseJsonInput").value = fbConfig.firebaseJson || "";
+      document.getElementById("configModal").classList.add("open");
+    }
+
+    function closeConfigModal() {
+      document.getElementById("configModal").classList.remove("open");
+    }
+
+    function saveConfigModal() {
+      fbConfig.dbUrl = document.getElementById("dbUrlInput").value.trim() || DEFAULT_DB_URL;
+      fbConfig.firebaseJson = document.getElementById("firebaseJsonInput").value.trim();
+      saveFirebaseConfigToStorage();
+      closeConfigModal();
+      pullFromRealtimeDatabase();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      populateWeekSelector();
+      document.getElementById("tab-track").classList.toggle("active", state.mode === "track");
+      document.getElementById("tab-edit").classList.toggle("active", state.mode === "edit");
+      document.getElementById("tab-report").classList.toggle("active", state.mode === "report");
+      document.getElementById("legendCard").style.display = state.mode === "edit" ? "none" : "flex";
+
+      const main = document.getElementById("mainContent");
+      if (state.mode === "track") {
+        main.innerHTML =
+          renderScheduleTableCard({
+            title: "جدول الإمامة",
+            section: "imamah",
+            prayers: IMAMAH_PRAYERS,
+            headClass: "",
+            weekKey: state.weekStart,
+            isReport: false
+          }) +
+          renderScheduleTableCard({
+            title: "جدول الأذان",
+            section: "adhan",
+            prayers: ADHAN_PRAYERS,
+            headClass: "adhan-head",
+            weekKey: state.weekStart,
+            isReport: false
+          });
+      } else if (state.mode === "edit") {
+        main.innerHTML = renderEditView();
+      } else {
+        main.innerHTML = renderReportView();
+      }
+    }
+
+    renderAll();
+    pullFromRealtimeDatabase();
+  </script>
+</body>
+</html>
