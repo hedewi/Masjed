@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة الإمامة والأذان</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b5d46;--gd:#06402f;--gold:#d4af37;--br:#8b4513;--brd:#6b3410;--bg:#f3f5f2;--ink:#14201b;--ok:#0a9a6a;--no:#e11d48;--em:#000;--card:#fff;--line:#d9e0dc}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1512;--ink:#e8efeb;--card:#17211d;--line:#2a3832}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:0 0 40px;max-width:760px;margin-inline:auto}
+button{font:inherit;cursor:pointer}
+.hero{background:var(--g);color:#fff;padding:18px 16px 14px;border-radius:0 0 26px 26px;border-bottom:4px solid var(--gold)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{margin:0;font-size:22px;font-weight:800}
+.st{font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px;margin-top:4px}
+.dot{width:9px;height:9px;border-radius:50%;background:#f59e0b}
+.on .dot{background:#34d399}.off .dot{background:#f87171}
+.set{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:8px 12px;font-weight:700}
+.tabs{display:flex;gap:6px;background:var(--gd);border-radius:16px;padding:6px;margin:14px 0}
+.tabs button{flex:1;border:0;background:transparent;color:#fff;border-radius:12px;padding:10px 4px;font-weight:700;font-size:14px}
+.tabs button.act{background:var(--gold);color:#3a2d00}
+.week{display:flex;gap:8px;align-items:center}
+.week .nav{width:44px;height:44px;border-radius:12px;border:0;background:#ffffff22;color:#fff;font-size:20px}
+.week .pick{flex:1;display:flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:14px;padding:6px 12px;font-size:14px}
+.week input{flex:1;background:transparent;border:0;color:#fff;font:inherit;font-weight:700;min-width:0;color-scheme:dark}
+.range{margin-top:10px;text-align:center;border:1px solid #d4af3788;border-radius:14px;padding:9px;font-weight:700;font-size:15px}
+.box{background:var(--card);margin:14px 12px 0;border-radius:18px;padding:14px;border:1px solid var(--line)}
+.box h2{margin:0 0 6px;font-size:16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:8px 0 10px;align-items:center}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:5px}
+.pill{border:1px solid var(--gold);background:#fff8dc;color:#4a3800;border-radius:12px;padding:8px 14px;font-weight:700}
+.tb{margin:14px 12px 0;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
+.tb.im{border-color:#e9cfae}.tb.ad{border-color:#b7d8cb}
+.th{display:flex;justify-content:space-between;align-items:center;padding:14px;color:#fff;gap:8px}
+.im .th{background:#7a3a12}.ad .th{background:#0a4d3a}
+.th b{font-size:18px}.th small{font-size:12px;opacity:.9}
+.badge{background:var(--gold);color:#3a2d00;border-radius:10px;padding:2px 10px;font-weight:800;margin-inline-start:8px}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{color:#fff;padding:10px 4px;font-size:14px}
+.im th{background:#8b4513}.ad th{background:#0b5d46}
+th.dy,td.dy{position:sticky;right:0;z-index:3;width:78px;min-width:78px;box-shadow:-3px 0 5px #0003}
+.im th.dy{background:#3d1d08}.ad th.dy{background:#032a1f}
+td{padding:4px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);text-align:center}
+td.dy{background:#eef2ef;color:#14201b;font-weight:700;font-size:14px;line-height:1.3;min-width:78px}
+td.dy small{display:block;font-weight:500;opacity:.75}
+td.dy.today{background:#fdf2c4}
+.c{border-radius:12px;padding:12px 4px;font-weight:700;font-size:14px;border:1px solid var(--line);background:var(--card);min-height:46px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;width:100%;color:var(--ink)}
+.c.e{background:var(--em);color:#9aa4b2;border-color:var(--em)}
+.c.s1{background:var(--ok);color:#fff;border-color:var(--ok)}
+.c.s2{background:var(--no);color:#fff;border-color:var(--no)}
+.c small{font-size:11px;font-weight:500}
+.edit .c.e{border:1px dashed #6b7686}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 12px 0}
+.acts button{flex:1;min-width:140px;border-radius:14px;padding:12px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.acts .rs{background:#fff8dc;border-color:var(--gold);color:#4a3800}
+.acts .rp{background:var(--g);color:#fff;border-color:var(--g);flex-basis:100%}
+.hint{margin:12px 12px 0;padding:10px 14px;border-radius:14px;background:#fff3cd;color:#4a3800;font-size:13px;display:none}
+.edit .hint{display:block}
+#m{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#m.show{display:flex}
+.md{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;width:100%;max-width:440px;max-height:85vh;overflow:auto}
+.md h3{margin:0 0 12px;font-size:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button,.md .btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 6px;font-weight:700}
+.opts button.sel{background:var(--g);color:#fff;border-color:var(--g)}
+.md .btn{width:100%;margin-top:10px}.md .btn.pri{background:var(--g);color:#fff;border-color:var(--g)}.md .btn.dg{color:var(--no)}
+.md input[type=text],.md input[type=url]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.row{display:flex;gap:8px;margin-bottom:8px}.row input{flex:1}.row button{width:auto;margin:0;padding:0 14px}
+.nl{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.nl button{border:0;background:none;color:var(--no);font-weight:700}
+.rt{width:100%;min-width:0;font-size:13px}.rt th{background:var(--g);position:static}.rt td{padding:7px 3px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14201b;color:#fff;padding:10px 18px;border-radius:14px;font-size:14px;display:none;z-index:10}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="top">
+    <div>
+      <h1>متابعة الإمامة والأذان</h1>
+      <div class="st" id="st"><span class="dot"></span><span id="stt">جارٍ الاتصال…</span></div>
+    </div>
+    <button class="set" id="bSet">إعدادات الربط</button>
+  </div>
+  <div class="tabs">
+    <button id="bTrack" class="act">المتابعة</button>
+    <button id="bEdit">تعديل الجدول</button>
+    <button id="bRep">التقرير الأسبوعي</button>
+  </div>
+  <div class="week">
+    <button class="nav" id="bNext" aria-label="الأسبوع التالي">›</button>
+    <div class="pick"><span>بداية الأسبوع (السبت):</span><input type="date" id="dt"></div>
+    <button class="nav" id="bPrev" aria-label="الأسبوع السابق">‹</button>
+  </div>
+  <div class="range" id="range"></div>
+</div>
+
+<div class="box">
+  <h2 id="hl">المتابعة</h2>
+  <div id="ht">اضغط على الخانة لتسجيل (تم / لم يتم) أو اضغط على الأحمر لعرض البديل</div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>تم</span><span><i style="background:var(--no)"></i>لم يتم (اضغط للبديل)</span><span><i style="background:var(--em)"></i>فارغ</span></div>
+  <button class="pill" id="bNames">قائمة الأسماء</button>
+</div>
+<div class="hint" id="hint">وضع التعديل: اضغط على أي خانة لاختيار الاسم المسؤول عنها.</div>
+
+<div class="tb im" id="tim"><div class="th"><div><span class="badge">!</span><b>جدول الإمامة</b></div><small class="rg"></small></div><div class="sc" id="im"></div></div>
+<div class="tb ad" id="tad"><div class="th"><div><span class="badge">أ</span><b>جدول الأذان</b></div><small class="rg"></small></div><div class="sc" id="ad"></div></div>
+
+<div class="acts">
+  <button id="bCopy">نسخ الأسبوع السابق</button>
+  <button class="rs" id="bReset">إعادة ضبط الحالات</button>
+  <button class="rp" id="bRep2">عرض التقرير الأسبوعي</button>
+</div>
+
+<div id="m"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_DB='https://masjed-1ca35-default-rtdb.europe-west1.firebasedatabase.app';
+const P=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+const DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+const T=[['im','imam'],['ad','adhan']];
+const PT={imam:['fajr','maghrib','isha'],adhan:['fajr','dhuhr','asr','maghrib','isha']};
+const SEED={names:['نشأت','الشيخ نشأت','محمد أشرف','محمود نبيل','الدكتور','محمد عبد المنعم','أحمد علي','ياسر','حازم','عبد السلام','أحمد طارق','عبد المنعم','محمد حسين','عبد الله وليد','مروان','سيف','حاتم','أحمد حسين','حامد'],
+imam:[['محمد أشرف','نشأت','نشأت'],['محمود نبيل','محمد عبد المنعم','الشيخ نشأت'],['الدكتور','نشأت','الشيخ نشأت'],['محمد أشرف','محمود نبيل','الشيخ نشأت'],['محمود نبيل','محمود نبيل','نشأت'],['أحمد علي','عبد السلام','حازم'],['ياسر','عبد السلام','محمود نبيل']],
+adhan:[[0,'عبد المنعم','محمود نبيل','عبد الله وليد','نشأت'],[0,0,'عبد السلام','سيف','مروان'],['أحمد طارق',0,0,'نشأت','نشأت'],[0,0,0,'محمد حسين','عبد المنعم'],['أحمد طارق',0,'أحمد طارق','نشأت','نشأت'],['أحمد علي',0,'عبد السلام','أحمد حسين','حاتم'],[0,0,'عبد السلام','أحمد طارق','حامد']]};
+function seedWeek(){const w={imam:{},adhan:{}};
+  for(const t of ['imam','adhan'])SEED[t].forEach((row,d)=>row.forEach((n,i)=>{if(n)w[t][d+'_'+PT[t][i]]={n,s:0}}));
+  return w}
+let seeded=false;
+async function seedOnce(){
+  if(seeded)return;
+  try{
+    if(await net('/seeded')){seeded=true;return}
+    const [n,w]=await Promise.all([net('/names'),net('/weeks/2026-12-12')]);
+    if(!n&&!w){await net('/names','PUT',SEED.names);await net('/weeks/2026-12-12','PUT',seedWeek())}
+    await net('/seeded','PUT',true);seeded=true;bump();
+  }catch(e){}
+}
+const $=s=>document.querySelector(s);
+let DB=(localStorage.getItem('masjedDB')||DEFAULT_DB).replace(/\/+$/,'');
+let names=[],data={imam:{},adhan:{}},edit=false,es=null,timer=null;
+
+const sat=d=>{d=new Date(d);d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+1)%7));return d};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=d=>d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+const fmtS=d=>d.toLocaleDateString('ar-EG',{day:'numeric',month:'numeric'});
+let ws=sat(new Date());
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)};
+const net=(p,m='GET',b)=>fetch(DB+p+'.json',{method:m,body:b===undefined?undefined:JSON.stringify(b)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const stat=(c,t)=>{$('#st').className='st '+c;$('#stt').textContent=t};
+
+const FIX={'عبد الله ول…':'عبد الله وليد','محمد حس…':'محمد حسين','أحمد عبد ا…':'عبد المنعم'};
+let fixed=false;
+async function fixOnce(){
+  if(fixed)return;
+  try{
+    if(await net('/fix1')){fixed=true;return}
+    let n=await net('/names');
+    if(n){n=(Array.isArray(n)?n:Object.values(n)).map(x=>FIX[x]||x);n=[...new Set(n)];await net('/names','PUT',n)}
+    const w=await net('/weeks/2026-12-12');
+    if(w){for(const t of ['imam','adhan'])for(const k in (w[t]||{})){const c=w[t][k];if(c&&FIX[c.n])c.n=FIX[c.n];if(c&&FIX[c.b])c.b=FIX[c.b]}await net('/weeks/2026-12-12','PUT',w)}
+    await net('/fix1','PUT',true);fixed=true;bump();
+  }catch(e){}
+}
+async function load(){
+  await seedOnce();await fixOnce();
+  try{
+    const [n,w]=await Promise.all([net('/names'),net('/weeks/'+key(ws))]);
+    names=n?(Array.isArray(n)?n:Object.values(n)).filter(Boolean):[];
+    data={imam:(w&&w.imam)||{},adhan:(w&&w.adhan)||{}};
+    stat('on','متصل بقاعدة البيانات الفورية');
+  }catch(e){stat('off','تعذّر الاتصال — راجع إعدادات الربط وقواعد Firebase')}
+  render();
+}
+const bump=()=>net('/rev','PUT',Date.now()).catch(()=>{});
+function listen(){
+  if(es)es.close();
+  try{
+    es=new EventSource(DB+'/rev.json');
+    es.addEventListener('put',()=>{clearTimeout(timer);timer=setTimeout(load,250)});
+  }catch(e){}
+}
+setInterval(()=>{if(!$('#m').classList.contains('show'))load()},20000);
+
+function render(){
+  const r=fmt(ws)+' إلى '+fmt(add(ws,6)).replace(/^/,'');
+  const txt='من '+fmt(ws)+' إلى '+fmt(add(ws,6));
+  $('#range').textContent=txt;document.querySelectorAll('.rg').forEach(e=>e.textContent=txt);
+  $('#dt').value=key(ws);
+  document.body.classList.toggle('edit',edit);
+  const today=key(new Date());
+  for(const [id,t] of T){
+    let h='<table style="min-width:'+(78+PT[t].length*96)+'px"><thead><tr><th class="dy">اليوم</th>'+P.filter(p=>PT[t].includes(p[0])).map(p=>'<th>'+p[1]+'</th>').join('')+'</tr></thead><tbody>';
+    for(let d=0;d<7;d++){
+      const dd=add(ws,d);
+      h+='<tr><td class="dy'+(key(dd)===today?' today':'')+'">'+DAYS[d]+'<small>'+fmtS(dd)+'</small></td>';
+      for(const pk of PT[t]){
+        const c=data[t][d+'_'+pk];
+        if(!c||!c.n)h+='<td><button class="c e" data-t="'+t+'" data-d="'+d+'" data-p="'+pk+'">—</button></td>';
+        else h+='<td><button class="c s'+(c.s||0)+'" data-t="'+t+'" data-d="'+d+'" data-p="'+pk+'">'+esc(c.n)+(c.s==2&&c.b?'<small>بديل: '+esc(c.b)+'</small>':'')+'</button></td>';
+      }
+      h+='</tr>';
+    }
+    $('#'+id).innerHTML=h+'</tbody></table>';
+  }
+}
+
+async function setCell(t,d,p,v){
+  const k=d+'_'+p;
+  if(v)data[t][k]=v;else delete data[t][k];
+  render();
+  try{await net('/weeks/'+key(ws)+'/'+t+'/'+k,'PUT',v||null);bump()}catch(e){stat('off','تعذّر الحفظ — راجع قواعد Firebase');toast('لم يتم الحفظ')}
+}
+
+/* modal */
+const M=$('#m');
+function modal(h){M.innerHTML='<div class="md">'+h+'</div>';M.classList.add('show')}
+function close(){M.classList.remove('show')}
+M.addEventListener('click',e=>{if(e.target===M)close()});
+
+function pickName(title,cur,cb,extra){
+  modal('<h3>'+esc(title)+'</h3><div class="opts">'+names.map((n,i)=>'<button data-i="'+i+'" class="'+(n===cur?'sel':'')+'">'+esc(n)+'</button>').join('')+'</div>'+(names.length?'':'<p>القائمة فارغة — أضف أسماء من «قائمة الأسماء».</p>')+(extra||'')+'<button class="btn" data-x="cancel">إلغاء</button>');
+  M.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{close();cb(names[+b.dataset.i])});
+  M.querySelector('[data-x=cancel]').onclick=close;
+  return M;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.c');if(!b)return;
+  const {t,d,p}=b.dataset;const k=d+'_'+p;const c=data[t][k]||{};
+  const lab=(t==='imam'?'الإمامة':'الأذان')+' — '+DAYS[d]+' — '+P.find(x=>x[0]===p)[1];
+  if(edit){
+    pickName(lab,c.n,n=>setCell(t,d,p,{n,s:0}),c.n?'<button class="btn dg" data-x="clr">جعل الخانة فارغة</button>':'');
+    const x=M.querySelector('[data-x=clr]');if(x)x.onclick=()=>{close();setCell(t,d,p,null)};
+    return;
+  }
+  if(!c.n){toast('الخانة فارغة — فعّل «تعديل الجدول» لتعيين اسم');return}
+  const s=c.s||0;
+  if(s===0)setCell(t,d,p,{n:c.n,s:1});
+  else if(s===1)setCell(t,d,p,{n:c.n,s:2});
+  else{
+    const o=names.filter(n=>n!==c.n);
+    modal('<h3>'+esc(c.n)+' — لم يتم</h3><p style="margin:0 0 10px">'+esc(lab)+'</p><p style="margin:0 0 8px;font-weight:700">'+(c.b?'البديل الحالي: '+esc(c.b):'اختر البديل:')+'</p><div class="opts">'+o.map((n,i)=>'<button data-i="'+i+'" class="'+(n===c.b?'sel':'')+'">'+esc(n)+'</button>').join('')+'</div><button class="btn pri" data-x="done">تم (إلغاء اللون الأحمر)</button><button class="btn" data-x="none">إعادة الخانة بدون حالة</button><button class="btn" data-x="cancel">إغلاق</button>');
+    M.querySelectorAll('.opts button').forEach(x=>x.onclick=()=>{close();setCell(t,d,p,{n:c.n,s:2,b:o[+x.dataset.i]})});
+    M.querySelector('[data-x=done]').onclick=()=>{close();setCell(t,d,p,{n:c.n,s:1})};
+    M.querySelector('[data-x=none]').onclick=()=>{close();setCell(t,d,p,{n:c.n,s:0})};
+    M.querySelector('[data-x=cancel]').onclick=close;
+  }
+});
+
+/* tabs */
+function mode(e){
+  edit=e;$('#bEdit').classList.toggle('act',e);$('#bTrack').classList.toggle('act',!e);
+  $('#hl').textContent=e?'تعديل الجدول':'المتابعة';
+  $('#ht').textContent=e?'اضغط على أي خانة لتعيين الاسم أو تفريغها.':'اضغط على الخانة لتسجيل (تم / لم يتم) أو اضغط على الأحمر لعرض البديل';
+  render();
+}
+$('#bTrack').onclick=()=>mode(false);
+$('#bEdit').onclick=()=>mode(true);
+
+/* week nav */
+const go=d=>{ws=sat(d);load()};
+$('#bPrev').onclick=()=>go(add(ws,-7));
+$('#bNext').onclick=()=>go(add(ws,7));
+$('#dt').onchange=e=>{if(e.target.value)go(new Date(e.target.value+'T12:00:00'))};
+
+/* names */
+function namesModal(){
+  modal('<h3>قائمة الأسماء</h3><div class="row"><input type="text" id="nn" placeholder="اسم جديد"><button class="btn pri" id="na">إضافة</button></div><div id="nl">'+names.map((n,i)=>'<div class="nl"><span>'+esc(n)+'</span><span><button class="rn" data-i="'+i+'" style="color:var(--g)">تعديل</button> <button class="dl" data-i="'+i+'">حذف</button></span></div>').join('')+'</div><button class="btn" id="nc">إغلاق</button>');
+  $('#nc').onclick=close;
+  const save=async()=>{try{await net('/names','PUT',names);bump()}catch(e){toast('لم يتم الحفظ')}render();namesModal()};
+  $('#na').onclick=()=>{const v=$('#nn').value.trim();if(!v)return;if(names.includes(v)){toast('الاسم موجود');return}names.push(v);save()};
+  M.querySelectorAll('.nl .rn').forEach(b=>b.onclick=async()=>{
+    const old=names[+b.dataset.i],v=(prompt('الاسم الجديد:',old)||'').trim();
+    if(!v||v===old)return;
+    names[+b.dataset.i]=v;
+    for(const t of ['imam','adhan'])for(const k in data[t]){const c=data[t][k];if(c.n===old)c.n=v;if(c.b===old)c.b=v}
+    try{await net('/names','PUT',names);await net('/weeks/'+key(ws),'PUT',data);bump()}catch(e){toast('لم يتم الحفظ')}
+    render();namesModal();
+  });
+  M.querySelectorAll('.nl .dl').forEach(b=>b.onclick=()=>{if(confirm('حذف «'+names[+b.dataset.i]+'» من القائمة؟ (لن تتغير الخانات المسجلة)')){names.splice(+b.dataset.i,1);save()}});
+}
+$('#bNames').onclick=namesModal;
+
+/* reset / copy */
+$('#bReset').onclick=async()=>{
+  if(!confirm('إعادة ضبط كل الحالات لهذا الأسبوع؟ (تبقى الأسماء كما هي)'))return;
+  const up={};
+  for(const t of ['imam','adhan'])for(const k in data[t]){const c=data[t][k];data[t][k]={n:c.n,s:0};up[t+'/'+k]={n:c.n,s:0}}
+  render();
+  try{await net('/weeks/'+key(ws),'PATCH',up);bump();toast('تمت إعادة الضبط')}catch(e){toast('لم يتم الحفظ')}
+};
+$('#bCopy').onclick=async()=>{
+  if(!confirm('نسخ جدول الأسبوع السابق إلى هذا الأسبوع؟ سيستبدل الأسماء الحالية.'))return;
+  try{
+    const pw=await net('/weeks/'+key(add(ws,-7)));
+    if(!pw){toast('لا يوجد جدول للأسبوع السابق');return}
+    const out={imam:{},adhan:{}};
+    for(const t of ['imam','adhan'])for(const k in (pw[t]||{})){const c=pw[t][k];if(c&&c.n)out[t][k]={n:c.n,s:0}}
+    await net('/weeks/'+key(ws),'PUT',out);data=out;render();bump();toast('تم النسخ');
+  }catch(e){toast('تعذّر النسخ')}
+};
+
+/* report */
+function report(){
+  const r={};const g=n=>r[n]||(r[n]={a:0,d:0,m:0,s:0});
+  for(const t of ['imam','adhan'])for(const k in data[t]){
+    const c=data[t][k];if(!c||!c.n)continue;
+    const x=g(c.n);x.a++;
+    if(c.s==1)x.d++;
+    if(c.s==2){x.m++;if(c.b)g(c.b).s++}
+  }
+  const rows=Object.entries(r);
+  const tot=rows.reduce((a,[,v])=>({a:a.a+v.a,d:a.d+v.d,m:a.m+v.m}),{a:0,d:0,m:0});
+  modal('<h3>التقرير الأسبوعي</h3><p style="margin:0 0 10px;font-size:13px">من '+fmt(ws)+' إلى '+fmt(add(ws,6))+'</p>'+
+    (rows.length?'<div class="sc"><table class="rt"><thead><tr><th>الاسم</th><th>المطلوب</th><th>تم</th><th>لم يتم</th><th>بديل</th></tr></thead><tbody>'+
+    rows.map(([n,v])=>'<tr><td>'+esc(n)+'</td><td>'+v.a+'</td><td style="color:var(--ok);font-weight:700">'+v.d+'</td><td style="color:var(--no);font-weight:700">'+v.m+'</td><td>'+v.s+'</td></tr>').join('')+
+    '</tbody></table></div><p style="margin:12px 0 0;font-weight:700">الإجمالي: '+tot.a+' مهمة — تم '+tot.d+' — لم يتم '+tot.m+' — بدون حالة '+(tot.a-tot.d-tot.m)+'</p>':'<p>لا توجد بيانات لهذا الأسبوع.</p>')+
+    '<button class="btn" id="rc">إغلاق</button>');
+  $('#rc').onclick=close;
+}
+$('#bRep').onclick=report;$('#bRep2').onclick=report;
+
+/* settings */
+$('#bSet').onclick=()=>{
+  modal('<h3>إعدادات الربط</h3><p style="margin:0 0 8px;font-size:13px">رابط قاعدة بيانات Firebase Realtime Database:</p><input type="url" id="du" dir="ltr" value="'+esc(DB)+'"><button class="btn pri" id="ds">حفظ وإعادة الاتصال</button><button class="btn" id="dr">استرجاع الرابط الافتراضي</button><button class="btn" id="dc">إغلاق</button>');
+  $('#dc').onclick=close;
+  $('#dr').onclick=()=>{$('#du').value=DEFAULT_DB};
+  $('#ds').onclick=()=>{const v=$('#du').value.trim().replace(/\/+$/,'');if(!/^https:\/\//.test(v)){toast('الرابط غير صحيح');return}DB=v;localStorage.setItem('masjedDB',v);close();listen();load()};
+};
+
+load();listen();
+</script>
+</body>
+</html>
