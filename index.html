@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متابعة الإمامة والأذان</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --green-dark: #14532d;
+      --green-mid: #166534;
+      --gold: #eab308;
+      --amber: #b45309;
+      --amber-dark: #78350f;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --done: #16a34a;
+      --not-done: #dc2626;
+      --block: #090d16;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .top-panel {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(20, 83, 45, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .conn-pill {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tab {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--gold);
+      color: #1e293b;
+      border-color: var(--gold);
+    }
+
+    .week-box {
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-picker {
+      flex: 1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .week-picker select {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .week-dates {
+      background: #854d0e;
+      color: #fef9c3;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .guide-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .c-done { background: var(--done); }
+    .c-not { background: var(--not-done); }
+    .c-empty { background: var(--block); }
+
+    .table-card {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
+    }
+
+    .table-head {
+      background: var(--amber);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .table-head.adhan {
+      background: var(--green-dark);
+    }
+
+    .scroll-x {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--amber-dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .table-head.adhan + .scroll-x th {
+      background: var(--green-mid);
+    }
+
+    .day-col {
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 12px;
+      width: 78px;
+      white-space: nowrap;
+    }
+
+    .day-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .slot {
+      cursor: pointer;
+      user-select: none;
+      min-width: 92px;
+    }
+
+    .person-name {
+      display: block;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (min-width: 640px) {
+      .person-name {
+        font-size: 13px;
+      }
+    }
+
+    .st-neutral {
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .st-done {
+      background: var(--done);
+      color: #ffffff;
+    }
+
+    .st-not {
+      background: var(--not-done);
+      color: #ffffff;
+    }
+
+    .st-block {
+      background: var(--block);
+      color: #e2e8f0;
+      cursor: default;
+    }
+
+    .sub-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .editor-list {
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .editor-row {
+      display: grid;
+      grid-template-columns: 86px repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+
+    .editor-row input {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-done { background: #15803d; color: #fff; }
+    .btn-warn { background: #b45309; color: #fff; }
+    .btn-dark { background: #334155; color: #fff; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 99;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .dialog {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .dialog h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .dialog p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dialog input,
+    .dialog textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .dialog-foot {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      .tabs,
+      .week-nav,
+      .btn-ghost,
+      .guide-card,
+      .toolbar {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .table-card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="top-panel">
+      <div class="top-row">
+        <div class="brand">
+          <h1>متابعة الإمامة والأذان</h1>
+          <div class="conn-pill">
+            <span class="conn-dot"></span>
+            <span id="connStatus">متصل بقاعدة البيانات الفورية</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost" type="button" onclick="openSettings()">إعدادات الربط</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="btn-track" type="button" onclick="switchView('track')">المتابعة</button>
+        <button class="tab" id="btn-edit" type="button" onclick="switchView('edit')">تعديل الجدول</button>
+        <button class="tab" id="btn-report" type="button" onclick="switchView('report')">التقرير الأسبوعي</button>
+      </div>
+
+      <div class="week-box">
+        <div class="week-nav">
+          <button class="btn btn-ghost" type="button" onclick="changeWeek(-1)">&lt;</button>
+          <div class="week-picker">
+            <span>بداية الأسبوع (السبت):</span>
+            <select id="weekSelect" onchange="selectWeek(this.value)"></select>
+          </div>
+          <button class="btn btn-ghost" type="button" onclick="changeWeek(1)">&gt;</button>
+        </div>
+        <div class="week-dates" id="weekBanner">من ١٢ ديسمبر ٢٠٢٦ إلى ١٨ ديسمبر ٢٠٢٦</div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="guideCard">
+      <div class="legend">
+        <span class="legend-item"><span class="circle c-done"></span> تم</span>
+        <span class="legend-item"><span class="circle c-not"></span> لم يتم (اضغط للبديل)</span>
+        <span class="legend-item"><span class="circle c-empty"></span> فارغ</span>
+      </div>
+      <div style="color: var(--muted); font-size: 12px;">
+        اضغط على الخانة لتبديل الحالة، وعند تحويلها للأحمر يظهر البديل
+      </div>
+    </section>
+
+    <main id="appView"></main>
+  </div>
+
+  <!-- Substitute Modal -->
+  <div class="overlay" id="subDialog">
+    <div class="dialog">
+      <h3 id="subTitle">تسجيل البديل</h3>
+      <p id="subDesc">تم تسجيل الخانة كـ (لم يتم). أدخل اسم البديل إن وجد:</p>
+      <input type="text" id="subNameInput" placeholder="اكتب اسم البديل (مثال: أحمد علي)" />
+      <div class="dialog-foot">
+        <button class="btn btn-dark" type="button" onclick="closeSubDialog()">إغلاق</button>
+        <button class="btn btn-done" type="button" onclick="setDoneFromDialog()">تحويل إلى تم</button>
+        <button class="btn btn-warn" type="button" onclick="saveSubDialog()">حفظ البديل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="overlay" id="cfgDialog">
+    <div class="dialog">
+      <h3>إعدادات Firebase Realtime Database</h3>
+      <p>رابط قاعدة البيانات مضبوط مسبقاً، ويمكنك تحديثه أو لصق بيانات المشروع هنا:</p>
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">رابط قاعدة البيانات (databaseURL)</label>
+      <input type="text" id="cfgUrlInput" />
+      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">بيانات المشروع (JSON اختياري)</label>
+      <textarea id="cfgJsonInput" rows="4" placeholder='{"apiKey":"...","projectId":"masjed-5046f"}'></textarea>
+      <div class="dialog-foot">
+        <button class="btn btn-dark" type="button" onclick="closeSettings()">إلغاء</button>
+        <button class="btn btn-done" type="button" onclick="saveSettings()">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+      const IMAMAH_PRAYERS = ["الفجر", "المغرب", "العشاء"];
+      const ADHAN_PRAYERS = ["الفجر", "الظهر", "العصر", "المغرب", "العشاء"];
+      const DEFAULT_DB_URL = "https://masjed-5046f-default-rtdb.europe-west1.firebasedatabase.app/";
+
+      const MONTHS_AR = [
+        "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+        "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+      ];
+
+      const DEFAULT_SCHEDULE = {
+        imamah: {
+          "الفجر": {
+            "السبت": "محمد أشرف",
+            "الأحد": "محمود نبيل",
+            "الاثنين": "الدكتور",
+            "الثلاثاء": "محمد أشرف",
+            "الأربعاء": "محمود نبيل",
+            "الخميس": "أحمد علي",
+            "الجمعة": "ياسر"
+          },
+          "المغرب": {
+            "السبت": "نشأت",
+            "الأحد": "محمد عبد المنعم",
+            "الاثنين": "نشأت",
+            "الثلاثاء": "محمود نبيل",
+            "الأربعاء": "محمود نبيل",
+            "الخميس": "عبد السلام",
+            "الجمعة": "عبد السلام"
+          },
+          "العشاء": {
+            "السبت": "نشأت",
+            "الأحد": "الشيخ نشأت",
+            "الاثنين": "الشيخ نشأت",
+            "الثلاثاء": "الشيخ نشأت",
+            "الأربعاء": "نشأت",
+            "الخميس": "حازم",
+            "الجمعة": "محمود نبيل"
+          }
+        },
+        adhan: {
+          "الفجر": {
+            "السبت": "",
+            "الأحد": "",
+            "الاثنين": "أحمد طارق",
+            "الثلاثاء": "",
+            "الأربعاء": "أحمد طارق",
+            "الخميس": "أحمد علي",
+            "الجمعة": ""
+          },
+          "الظهر": {
+            "السبت": "أحمد عبد المنعم",
+            "الأحد": "",
+            "الاثنين": "",
+            "الثلاثاء": "",
+            "الأربعاء": "",
+            "الخميس": "",
+            "الجمعة": ""
+          },
+          "العصر": {
+            "السبت": "محمود نبيل",
+            "الأحد": "عبد السلام",
+            "الاثنين": "",
+            "الثلاثاء": "",
+            "الأربعاء": "أحمد طارق",
+            "الخميس": "عبد السلام",
+            "الجمعة": "عبد السلام"
+          },
+          "المغرب": {
+            "السبت": "عبد الله وليد",
+            "الأحد": "سيف",
+            "الاثنين": "نشأت",
+            "الثلاثاء": "محمد حسين",
+            "الأربعاء": "نشأت",
+            "الخميس": "أحمد حسين",
+            "الجمعة": "أحمد طارق"
+          },
+          "العشاء": {
+            "السبت": "نشأت",
+            "الأحد": "مروان",
+            "الاثنين": "نشأت",
+            "الثلاثاء": "أحمد عبد المنعم",
+            "الأربعاء": "نشأت",
+            "الخميس": "حاتم",
+            "الجمعة": "حامد"
+          }
+        }
+      };
+
+      const STATE_KEY = "masjed_clean_state_v1";
+      const CFG_KEY = "masjed_clean_cfg_v1";
+
+      function cloneObj(o) {
+        return JSON.parse(JSON.stringify(o));
+      }
+
+      function arDigits(val) {
+        return String(val).replace(/\d/g, function (ch) {
+          return "٠١٢٣٤٥٦٧٨٩"[ch];
+        });
+      }
+
+      function toIso(dt) {
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, "0");
+        const d = String(dt.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function fromIso(iso) {
+        if (typeof iso !== "string") return new Date(2026, 11, 12);
+        const parts = iso.split("-").map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return new Date(2026, 11, 12);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function saturdayOf(dt) {
+        const copy = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+        const diff = (copy.getDay() + 1) % 7;
+        copy.setDate(copy.getDate() - diff);
+        return copy;
+      }
+
+      function shortDate(dt) {
+        return dt.getDate() + "/" + (dt.getMonth() + 1);
+      }
+
+      function fullArabicDate(dt) {
+        return arDigits(dt.getDate()) + " " + (MONTHS_AR[dt.getMonth()] || "") + " " + arDigits(dt.getFullYear());
+      }
+
+      function escHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escAttr(s) {
+        return String(s).replace(/"/g, "&quot;");
+      }
+
+      function mergeSched(base, inc) {
+        const out = cloneObj(base);
+        if (!inc || typeof inc !== "object") return out;
+        ["imamah", "adhan"].forEach(function (sec) {
+          if (!inc[sec] || typeof inc[sec] !== "object") return;
+          Object.keys(out[sec]).forEach(function (pr) {
+            if (!inc[sec][pr] || typeof inc[sec][pr] !== "object") return;
+            DAYS.forEach(function (dy) {
+              if (typeof inc[sec][pr][dy] === "string") {
+                out[sec][pr][dy] = inc[sec][pr][dy];
+              }
+            });
+          });
+        });
+        return out;
+      }
+
+      function loadCfg() {
+        try {
+          const raw = localStorage.getItem(CFG_KEY);
+          if (raw) {
+            return Object.assign({ dbUrl: DEFAULT_DB_URL, firebaseJson: "" }, JSON.parse(raw));
+          }
+        } catch (e) {}
+        return { dbUrl: DEFAULT_DB_URL, firebaseJson: "" };
+      }
+
+      function saveCfg() {
+        try {
+          localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        const defaultSat = toIso(saturdayOf(new Date(2026, 11, 14)));
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              view: ["track", "edit", "report"].includes(p.view) ? p.view : "track",
+              weekStart: p.weekStart ? toIso(saturdayOf(fromIso(p.weekStart))) : defaultSat,
+              schedule: mergeSched(DEFAULT_SCHEDULE, p.schedule),
+              weeks: p.weeks && typeof p.weeks === "object" ? p.weeks : {}
+            };
+          }
+        } catch (e) {}
+        return {
+          view: "track",
+          weekStart: defaultSat,
+          schedule: cloneObj(DEFAULT_SCHEDULE),
+          weeks: {}
+        };
+      }
+
+      let state = loadState();
+      let cfg = loadCfg();
+      let currentTarget = null;
+
+      function saveState(pushRemote) {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        if (pushRemote !== false) {
+          pushDatabase();
+        }
+      }
+
+      function setStatusText(txt) {
+        const el = document.getElementById("connStatus");
+        if (el) el.textContent = txt;
+      }
+
+      async function pushDatabase() {
+        const url = (cfg.dbUrl || DEFAULT_DB_URL).trim().replace(/\/+$/, "");
+        if (!url) return;
+        try {
+          const res = await fetch(url + "/masjidTracker.json", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              updatedAt: new Date().toISOString(),
+              schedule: state.schedule,
+              weeks: state.weeks
+            })
+          });
+          setStatusText(res.ok ? "متصل بقاعدة البيانات الفورية" : "محفوظ محلياً (تحقق من قواعد الكتابة)");
+        } catch (e) {
+          setStatusText("محفوظ محلياً");
+        }
+      }
+
+      async function pullDatabase() {
+        const url = (cfg.dbUrl || DEFAULT_DB_URL).trim().replace(/\/+$/, "");
+        if (!url) return;
+        try {
+          const res = await fetch(url + "/masjidTracker.json");
+          if (!res.ok) {
+            setStatusText("محفوظ محلياً (تحقق من قواعد القراءة)");
+            return;
+          }
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            if (data.schedule) {
+              state.schedule = mergeSched(DEFAULT_SCHEDULE, data.schedule);
+            }
+            if (data.weeks && typeof data.weeks === "object") {
+              state.weeks = Object.assign({}, state.weeks, data.weeks);
+            }
+            saveState(false);
+            setStatusText("متصل بقاعدة البيانات الفورية");
+            render();
+          } else {
+            await pushDatabase();
+          }
+        } catch (e) {
+          setStatusText("محفوظ محلياً");
+        }
+      }
+
+      function getEntry(wk, sec, pr, dy) {
+        if (!state.weeks[wk]) state.weeks[wk] = {};
+        const k = sec + "__" + pr + "__" + dy;
+        return state.weeks[wk][k] || { status: "neutral", sub: "" };
+      }
+
+      function setEntry(wk, sec, pr, dy, val) {
+        if (!state.weeks[wk]) state.weeks[wk] = {};
+        const k = sec + "__" + pr + "__" + dy;
+        state.weeks[wk][k] = val;
+        saveState(true);
+      }
+
+      function renderWeekBar() {
+        const sel = document.getElementById("weekSelect");
+        const banner = document.getElementById("weekBanner");
+        const baseDt = fromIso(state.weekStart);
+        const list = [];
+        for (let i = -4; i <= 8; i++) {
+          const d = new Date(baseDt.getFullYear(), baseDt.getMonth(), baseDt.getDate() + i * 7);
+          list.push(toIso(saturdayOf(d)));
+        }
+        const unique = Array.from(new Set(list)).sort();
+        if (sel) {
+          sel.innerHTML = unique.map(function (iso) {
+            const dt = fromIso(iso);
+            const lbl = String(dt.getDate()).padStart(2, "0") + "/" + String(dt.getMonth() + 1).padStart(2, "0") + "/" + dt.getFullYear();
+            return '<option value="' + iso + '"' + (iso === state.weekStart ? " selected" : "") + ">" + lbl + "</option>";
+          }).join("");
+        }
+        if (banner) {
+          const sat = fromIso(state.weekStart);
+          const fri = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + 6);
+          banner.textContent = "من " + fullArabicDate(sat) + " إلى " + fullArabicDate(fri);
+        }
+      }
+
+      function buildTable(opts) {
+        const sat = fromIso(opts.weekKey);
+        const headExtra = opts.isAdhan ? " adhan" : "";
+        const ths = opts.prayers.map(function (p) {
+          return "<th>" + escHtml(p) + "</th>";
+        }).join("");
+
+        const trs = DAYS.map(function (dayName, idx) {
+          const dayDt = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + idx);
+          const tds = opts.prayers.map(function (prayer) {
+            const assigned = ((state.schedule[opts.section] && state.schedule[opts.section][prayer] && state.schedule[opts.section][prayer][dayName]) || "").trim();
+            if (!assigned) {
+              return '<td class="slot st-block"><span class="person-name">—</span></td>';
+            }
+            const entry = getEntry(opts.weekKey, opts.section, prayer, dayName);
+            let cls = "st-neutral";
+            let badge = "";
+            if (entry.status === "done") {
+              cls = "st-done";
+            } else if (entry.status === "not_done") {
+              cls = "st-not";
+              const txt = entry.sub ? "البديل: " + entry.sub : "لم يتم (اضغط للبديل)";
+              badge = '<span class="sub-tag">' + escHtml(txt) + "</span>";
+            }
+            return (
+              '<td class="slot ' + cls + '" onclick="window.__onSlotClick(\'' +
+              opts.section + "', '" + prayer + "', '" + dayName + "')\">" +
+              '<span class="person-name">' + escHtml(assigned) + "</span>" +
+              badge +
+              "</td>"
+            );
+          }).join("");
+
+          return (
+            "<tr>" +
+            '<td class="day-col">' + escHtml(dayName) + '<span class="day-sub">' + shortDate(dayDt) + "</span></td>" +
+            tds +
+            "</tr>"
+          );
+        }).join("");
+
+        return (
+          '<section class="table-card">' +
+          '<div class="table-head' + headExtra + '">' +
+          "<span>" + escHtml(opts.title) + "</span>" +
+          "<span>" + (opts.isReport ? "تقرير الأسبوع" : "من السبت إلى الجمعة") + "</span>" +
+          "</div>" +
+          '<div class="scroll-x"><table><thead><tr><th>اليوم</th>' + ths + "</tr></thead><tbody>" + trs + "</tbody></table></div>" +
+          "</section>"
+        );
+      }
+
+      function buildEditor() {
+        function block(title, section, prayers, isAdhan) {
+          const rows = DAYS.map(function (day) {
+            const inputs = prayers.map(function (pr) {
+              const val = ((state.schedule[section] && state.schedule[section][pr] && state.schedule[section][pr][day]) || "");
+              return (
+                '<input type="text" value="' + escAttr(val) + '" placeholder="' + escAttr(pr) +
+                '" onchange="window.__onNameChange(\'' + section + "', '" + pr + "', '" + day + "', this.value)\" />"
+              );
+            }).join("");
+            return '<div class="editor-row"><strong>' + escHtml(day) + "</strong>" + inputs + "</div>";
+          }).join("");
+
+          return (
+            '<section class="table-card">' +
+            '<div class="table-head' + (isAdhan ? " adhan" : "") + '">' +
+            "<span>تعديل " + escHtml(title) + " (" + prayers.join(" - ") + ")</span>" +
+            '<span style="font-size:12px;">اترك الخانة فارغة لتظهر سوداء</span>' +
+            "</div>" +
+            '<div class="editor-list">' + rows + "</div>" +
+            "</section>"
+          );
+        }
+
+        return (
+          block("جدول الإمامة", "imamah", IMAMAH_PRAYERS, false) +
+          block("جدول الأذان", "adhan", ADHAN_PRAYERS, true)
+        );
+      }
+
+      function getStats(wk) {
+        let done = 0;
+        let notDone = 0;
+        const subs = [];
+        [
+          { label: "الإمامة", sec: "imamah", prayers: IMAMAH_PRAYERS },
+          { label: "الأذان", sec: "adhan", prayers: ADHAN_PRAYERS }
+        ].forEach(function (grp) {
+          DAYS.forEach(function (dy) {
+            grp.prayers.forEach(function (pr) {
+              const person = ((state.schedule[grp.sec] && state.schedule[grp.sec][pr] && state.schedule[grp.sec][pr][dy]) || "").trim();
+              if (!person) return;
+              const rec = getEntry(wk, grp.sec, pr, dy);
+              if (rec.status === "done") done++;
+              if (rec.status === "not_done") {
+                notDone++;
+                subs.push({
+                  group: grp.label,
+                  day: dy,
+                  prayer: pr,
+                  original: person,
+                  sub: rec.sub || "لم يُذكر"
+                });
+              }
+            });
+          });
+        });
+        return { done: done, notDone: notDone, subs: subs };
+      }
+
+      function buildReport() {
+        const st = getStats(state.weekStart);
+        const listHtml = st.subs.length
+          ? '<ul style="margin:8px 0 0;padding-right:20px;font-size:13px;">' +
+            st.subs.map(function (s) {
+              return (
+                '<li style="margin-bottom:4px;"><strong>' + escHtml(s.group) + " — " + escHtml(s.day) + " (" + escHtml(s.prayer) +
+                "):</strong> الأساسي (" + escHtml(s.original) + ") — البديل: <strong>" + escHtml(s.sub) + "</strong></li>"
+              );
+            }).join("") +
+            "</ul>"
+          : '<p style="margin:6px 0 0;font-size:13px;color:var(--muted);">لا توجد خانات (لم يتم) مسجلة في هذا الأسبوع.</p>';
+
+        return (
+          '<section class="table-card">' +
+          '<div class="toolbar">' +
+          '<button class="btn btn-done" type="button" onclick="window.print()">طباعة التقرير</button>' +
+          '<button class="btn btn-warn" type="button" onclick="window.__exportCsv()">تصدير Excel (CSV)</button>' +
+          '<button class="btn btn-dark" type="button" onclick="window.__shareWa()">مشاركة واتساب</button>' +
+          "</div>" +
+          '<div style="padding:12px 14px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;">' +
+          '<span class="legend-item"><span class="circle c-done"></span> إجمالي (تم): <strong>' + st.done + "</strong></span>" +
+          '<span class="legend-item"><span class="circle c-not"></span> إجمالي (لم يتم): <strong>' + st.notDone + "</strong></span>" +
+          "</div>" +
+          '<div style="padding:0 14px 14px;"><strong style="font-size:14px;">سجل البدلاء وحالات (لم يتم):</strong>' + listHtml + "</div>" +
+          "</section>" +
+          buildTable({ title: "جدول الإمامة", section: "imamah", prayers: IMAMAH_PRAYERS, isAdhan: false, weekKey: state.weekStart, isReport: true }) +
+          buildTable({ title: "جدول الأذان", section: "adhan", prayers: ADHAN_PRAYERS, isAdhan: true, weekKey: state.weekStart, isReport: true })
+        );
+      }
+
+      function render() {
+        renderWeekBar();
+        const bTrack = document.getElementById("btn-track");
+        const bEdit = document.getElementById("btn-edit");
+        const bReport = document.getElementById("btn-report");
+        const guide = document.getElementById("guideCard");
+        const main = document.getElementById("appView");
+
+        if (bTrack) bTrack.classList.toggle("active", state.view === "track");
+        if (bEdit) bEdit.classList.toggle("active", state.view === "edit");
+        if (bReport) bReport.classList.toggle("active", state.view === "report");
+        if (guide) guide.style.display = state.view === "edit" ? "none" : "flex";
+
+        if (!main) return;
+        if (state.view === "edit") {
+          main.innerHTML = buildEditor();
+        } else if (state.view === "report") {
+          main.innerHTML = buildReport();
+        } else {
+          main.innerHTML =
+            buildTable({ title: "جدول الإمامة", section: "imamah", prayers: IMAMAH_PRAYERS, isAdhan: false, weekKey: state.weekStart, isReport: false }) +
+            buildTable({ title: "جدول الأذان", section: "adhan", prayers: ADHAN_PRAYERS, isAdhan: true, weekKey: state.weekStart, isReport: false });
+        }
+      }
+
+      window.switchView = function (v) {
+        state.view = v;
+        saveState(true);
+        render();
+      };
+
+      window.changeWeek = function (delta) {
+        const dt = fromIso(state.weekStart);
+        dt.setDate(dt.getDate() + delta * 7);
+        state.weekStart = toIso(saturdayOf(dt));
+        saveState(true);
+        render();
+      };
+
+      window.selectWeek = function (val) {
+        state.weekStart = toIso(saturdayOf(fromIso(val)));
+        saveState(true);
+        render();
+      };
+
+      window.__onSlotClick = function (sec, pr, dy) {
+        const assigned = ((state.schedule[sec] && state.schedule[sec][pr] && state.schedule[sec][pr][dy]) || "").trim();
+        if (!assigned) return;
+        const entry = getEntry(state.weekStart, sec, pr, dy);
+        if (entry.status === "neutral") {
+          setEntry(state.weekStart, sec, pr, dy, { status: "done", sub: "" });
+          render();
+        } else if (entry.status === "done") {
+          setEntry(state.weekStart, sec, pr, dy, { status: "not_done", sub: entry.sub || "" });
+          render();
+          openSubDialog(sec, pr, dy, assigned, entry.sub || "");
+        } else {
+          openSubDialog(sec, pr, dy, assigned, entry.sub || "");
+        }
+      };
+
+      function openSubDialog(sec, pr, dy, assigned, sub) {
+        currentTarget = { sec: sec, pr: pr, dy: dy };
+        const secAr = sec === "imamah" ? "الإمامة" : "الأذان";
+        document.getElementById("subTitle").textContent = "بديل " + secAr + " — " + pr + " (" + dy + ")";
+        document.getElementById("subDesc").textContent = "الأساسي: " + assigned + " — الحالة: لم يتم. أدخل أو عدّل اسم البديل:";
+        document.getElementById("subNameInput").value = sub || "";
+        document.getElementById("subDialog").classList.add("show");
+      }
+
+      window.closeSubDialog = function () {
+        document.getElementById("subDialog").classList.remove("show");
+        currentTarget = null;
+      };
+
+      window.saveSubDialog = function () {
+        if (!currentTarget) return;
+        const val = document.getElementById("subNameInput").value.trim();
+        setEntry(state.weekStart, currentTarget.sec, currentTarget.pr, currentTarget.dy, { status: "not_done", sub: val });
+        window.closeSubDialog();
+        render();
+      };
+
+      window.setDoneFromDialog = function () {
+        if (!currentTarget) return;
+        setEntry(state.weekStart, currentTarget.sec, currentTarget.pr, currentTarget.dy, { status: "done", sub: "" });
+        window.closeSubDialog();
+        render();
+      };
+
+      window.__onNameChange = function (sec, pr, dy, val) {
+        if (!state.schedule[sec]) state.schedule[sec] = {};
+        if (!state.schedule[sec][pr]) state.schedule[sec][pr] = {};
+        state.schedule[sec][pr][dy] = String(val || "").trim();
+        saveState(true);
+      };
+
+      window.__exportCsv = function () {
+        const rows = [["القسم", "اليوم", "الصلاة", "المسؤول", "الحالة", "البديل"]];
+        [
+          { label: "الإمامة", sec: "imamah", prayers: IMAMAH_PRAYERS },
+          { label: "الأذان", sec: "adhan", prayers: ADHAN_PRAYERS }
+        ].forEach(function (grp) {
+          DAYS.forEach(function (dy) {
+            grp.prayers.forEach(function (pr) {
+              const person = ((state.schedule[grp.sec] && state.schedule[grp.sec][pr] && state.schedule[grp.sec][pr][dy]) || "").trim();
+              if (!person) return;
+              const rec = getEntry(state.weekStart, grp.sec, pr, dy);
+              const stAr = rec.status === "done" ? "تم" : rec.status === "not_done" ? "لم يتم" : "غير محدد";
+              rows.push([grp.label, dy, pr, person, stAr, rec.sub || ""]);
+            });
+          });
+        });
+        const csv = "\uFEFF" + rows.map(function (r) {
+          return r.map(function (c) {
+            return '"' + String(c).replace(/"/g, '""') + '"';
+          }).join(",");
+        }).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "report-" + state.weekStart + ".csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      window.__shareWa = function () {
+        const sat = fromIso(state.weekStart);
+        const fri = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + 6);
+        const st = getStats(state.weekStart);
+        let txt = "تقرير متابعة الإمامة والأذان\nمن " + fullArabicDate(sat) + " إلى " + fullArabicDate(fri) + "\n";
+        txt += "تم: " + st.done + " | لم يتم: " + st.notDone + "\n";
+        if (st.subs.length) {
+          txt += "\nالبدلاء:\n";
+          st.subs.forEach(function (s) {
+            txt += "- " + s.group + " " + s.day + " (" + s.prayer + "): " + s.original + " -> البديل: " + s.sub + "\n";
+          });
+        }
+        window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+      };
+
+      window.openSettings = function () {
+        document.getElementById("cfgUrlInput").value = cfg.dbUrl || DEFAULT_DB_URL;
+        document.getElementById("cfgJsonInput").value = cfg.firebaseJson || "";
+        document.getElementById("cfgDialog").classList.add("show");
+      };
+
+      window.closeSettings = function () {
+        document.getElementById("cfgDialog").classList.remove("show");
+      };
+
+      window.saveSettings = function () {
+        cfg.dbUrl = document.getElementById("cfgUrlInput").value.trim() || DEFAULT_DB_URL;
+        cfg.firebaseJson = document.getElementById("cfgJsonInput").value.trim();
+        saveCfg();
+        window.closeSettings();
+        pullDatabase();
+      };
+
+      render();
+      pullDatabase();
+    })();
+  </script>
+</body>
+</html>
