@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة الإمامة والأذان</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--tx:#1d2b26;--mut:#6b7a74;--pri:#1f6f55;--ok:#c9eed7;--okt:#14653a;--no:#fbd0d0;--not:#a12020;--bd:#dfe6e3}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--pri);color:#fff;padding:14px 12px;text-align:center;font-size:20px;font-weight:700}
+.wrap{max-width:1100px;margin:auto;padding:10px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0}
+button{font:inherit;border:0;border-radius:8px;padding:8px 12px;background:var(--pri);color:#fff;cursor:pointer}
+button.sec{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.tabs button{flex:1;background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.tabs button.on,button.sec.on{background:var(--pri);color:#fff}
+.week{font-weight:700;min-width:170px;text-align:center}
+.sc{overflow-x:auto;background:var(--card);border-radius:10px;border:1px solid var(--bd)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{border:1px solid var(--bd);padding:6px;text-align:center;vertical-align:top}
+th{background:#eef3f1}
+td.day{font-weight:700;background:#f8faf9;white-space:nowrap}
+.cell{display:flex;flex-direction:column;gap:4px;border-radius:8px;padding:4px;min-width:105px}
+input.nm.ok{background:#1f9d55;color:#fff;border-color:#1f9d55;font-weight:700}
+input.nm.no{background:#d93636;color:#fff;border-color:#d93636;font-weight:700}
+.btns{display:flex;gap:4px}
+.btns button{flex:1;padding:4px 0;background:#fff;border:1px solid var(--bd);color:#555;font-size:16px}
+.btns .b1.on{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.btns .b2.on{background:#d93636;color:#fff;border-color:#d93636}
+input,select{font:inherit;width:100%;padding:6px;border:1px solid var(--bd);border-radius:6px;background:#fff;text-align:center}
+.sub{font-size:13px;border-color:var(--not)}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0}
+.panel h3{margin:0 0 8px}
+.g{color:var(--okt);font-weight:700}.r{color:var(--not);font-weight:700}
+#msg{text-align:center;font-size:13px;color:var(--mut);min-height:18px;font-weight:700}
+.hide{display:none}
+.rt td,.rt th{min-width:60px}
+.rt td.nm{font-weight:700;white-space:nowrap}
+.small{font-size:13px;color:var(--mut)}
+.nmbox{min-height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:6px;background:#fff;padding:6px;cursor:pointer;word-break:break-word}
+.nmbox.ok{background:#1f9d55;color:#fff;border-color:#1f9d55;font-weight:700}
+.nmbox.no{background:#d93636;color:#fff;border-color:#d93636;font-weight:700}
+.nmbox.blk{background:repeating-linear-gradient(45deg,#8a9aa3,#8a9aa3 8px,#7a8b95 8px,#7a8b95 16px);border-color:#7a8b95;cursor:not-allowed}
+.subtxt{font-size:12px;color:var(--not);font-weight:700}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
+#modal.hide{display:none}
+.mc{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:340px}
+.mc h3{margin:0 0 10px;text-align:center}
+.mc input{margin-bottom:10px;padding:10px}
+.mrow{display:flex;gap:8px;margin-bottom:8px}
+.mrow button{flex:1;padding:14px 0;font-size:18px;font-weight:700}
+.mok{background:#1f9d55}.mno{background:#d93636}
+</style>
+</head>
+<body>
+<header>🕌 متابعة الإمامة والأذان <span style="font-size:11px;font-weight:400;opacity:.8">v8</span></header>
+<div class="wrap">
+  <div class="bar tabs">
+    <button id="tA" class="on" onclick="setTab('adhan')">جدول الأذان</button>
+    <button id="tI" onclick="setTab('imamah')">جدول الإمامة</button>
+  </div>
+  <div id="msg"></div>
+  <div class="bar">
+    <button class="sec" onclick="shift(-1)">▶ السابق</button>
+    <div class="week" id="weekLbl"></div>
+    <button class="sec" onclick="shift(1)">التالي ◀</button>
+  </div>
+  <div class="sc"><table id="tbl"></table></div>
+  <datalist id="dl"></datalist>
+  <div id="modal" class="hide" onclick="if(event.target===this)closeM()"><div class="mc">
+    <h3 id="mTitle"></h3>
+    <input id="mName" list="dl" style="font-weight:700">
+    <div id="mStep1">
+      <div class="mrow"><button class="mok" onclick="pick('done')">تم</button><button class="mno" onclick="pick('no')">لم يتم</button></div>
+      <div class="mrow"><button class="sec" style="font-size:14px;padding:10px 0" onclick="clearS()">مسح الحالة</button></div>
+      <div class="small" style="margin:6px 0 4px;text-align:center">لتغيير الاسم: عدّله في الخانة بالأعلى ثم اختر</div>
+      <div class="mrow"><button class="sec" style="font-size:13px;padding:10px 4px" onclick="saveWeekOnly()">لهذا الأسبوع فقط</button><button class="sec" style="font-size:13px;padding:10px 4px" onclick="setMain()">اسم رئيسي دائم</button></div>
+    </div>
+    <div id="mStep2" class="hide">
+      <input id="mSub" list="dl" placeholder="اسم البديل">
+      <div class="mrow"><button class="mno" onclick="saveSub()">حفظ</button></div>
+    </div>
+    <div class="mrow"><button class="sec" style="font-size:14px;padding:10px 0" onclick="closeM()">إلغاء</button></div>
+  </div></div>
+  <div class="bar">
+    <button class="sec" onclick="resetStates()">مسح الحالات</button>
+    <button class="sec" onclick="toggleReport()">📊 تقرير الأشخاص</button>
+  </div>
+
+  <div class="panel hide" id="report">
+    <h3>تقرير الأئمة والمؤذنين</h3>
+    <div class="bar">
+      <button class="sec on" id="rW" onclick="setRange('week')">تقرير أسبوعي</button>
+      <button class="sec" id="rM" onclick="setRange('month')">تقرير شهري</button>
+      <button class="sec" id="rA" onclick="setRange('custom')">فترة زمنية</button>
+    </div>
+    <div class="bar hide" id="ctlM">الشهر: <input type="month" id="rMonth" onchange="refreshReport()" style="width:auto"></div>
+    <div class="bar hide" id="ctlC">من <input type="date" id="rFrom" onchange="refreshReport()" style="width:auto"> إلى <input type="date" id="rTo" onchange="refreshReport()" style="width:auto"></div>
+    <div id="repBody"></div>
+  </div>
+</div>
+
+<script>
+const DB = "https://pharmacy-6c091-default-rtdb.europe-west1.firebasedatabase.app/masjed";
+const DAYS = ["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+const P5 = ["الفجر","الظهر","العصر","المغرب","العشاء"];
+const P3 = ["الفجر","المغرب","العشاء"];
+
+const X="X";
+const DEF = {
+ adhan:{
+  "الفجر":[X,X,"أحمد طارق",X,"أحمد طارق","أحمد علي",X],
+  "الظهر":["عبد المنعم",X,X,X,X,X,X],
+  "العصر":["نبيل","عبد السلام",X,X,"أحمد طارق","عبد السلام","عبد السلام"],
+  "المغرب":["عبد الله وليد","سيف","نشأت","محمد حسين","نشأت","أحمد حسين","أحمد طارق"],
+  "العشاء":["نشأت","مروان","نشأت","عبد المنعم","نشأت","حاتم","حامد"]
+ },
+ imamah:{
+  "الفجر":["عبد المنعم","نبيل","الدكتور","عبد المنعم","نبيل","أحمد علي","ياسر"],
+  "المغرب":["نشأت","عبد المنعم","نشأت","نبيل","نبيل","عبد السلام","عبد السلام"],
+  "العشاء":["نشأت","الشيخ نشأت","الشيخ نشأت","الشيخ نشأت","نشأت","حازم","نبيل"]
+ }
+};
+let tab = "adhan", range = "week";
+let weekStart = startOfWeek(new Date());
+let data = {adhan:{}, imamah:{}};
+let MAIN = {};
+let allNames = new Set();
+Object.values(DEF).forEach(o=>Object.values(o).forEach(a=>a.forEach(v=>{ if(v&&v!==X) allNames.add(v); })));
+let dirty = false, timer = null;
+
+function startOfWeek(d){
+  d = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  d.setDate(d.getDate() - ((d.getDay()+1) % 7)); // السبت
+  return d;
+}
+const fmt = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const key = () => fmt(weekStart);
+const prevKey = () => { const d = new Date(weekStart); d.setDate(d.getDate()-7); return fmt(d); };
+const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const msg = t => { document.getElementById("msg").textContent = t; };
+const prayers = () => tab==="adhan" ? P5 : P3;
+const vals = o => o ? Object.values(o).filter(Boolean) : [];
+
+async function api(path, method="GET", body){
+  const r = await fetch(DB+path+".json", {method, body: body===undefined?undefined:JSON.stringify(body)});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function loadWeek(){
+  const w = await api("/weeks/"+key());
+  try{ MAIN = (await api("/main")) || {}; }catch(e){}
+  data = {adhan:(w&&w.adhan)||{}, imamah:(w&&w.imamah)||{}};
+  collectNames(data);
+}
+function collectNames(w){
+  ["adhan","imamah"].forEach(t=>vals(w[t]).forEach(day=>vals(day).forEach(c=>{
+    if(c.n) allNames.add(c.n); if(c.b) allNames.add(c.b);
+  })));
+  dl.innerHTML = [...allNames].map(n=>"<option value=\""+esc(n)+"\">").join("");
+}
+function scheduleSave(){
+  dirty = true; msg("جاري الحفظ...");
+  clearTimeout(timer);
+  timer = setTimeout(async()=>{
+    try{ await api("/weeks/"+key(),"PUT",data); dirty=false; msg("تم الحفظ ✓"); }
+    catch(e){ msg("تعذر الحفظ — رمز الخطأ: "+e.message); }
+  }, 600);
+}
+
+function mainName(t,di,p,k){
+  let v=((DEF[t]||{})[p]||[])[di];
+  const m=((((MAIN||{})[t]||{})[p]||{})["d"+di])||{};
+  let best=null; Object.keys(m).forEach(f=>{ if(f<=k && (best===null||f>best)) best=f; });
+  return best===null ? v : m[best];
+}
+function staticCell(t,di,p,k){ const v=mainName(t,di,p,k); return v===X ? {x:1} : v ? {n:v} : {}; }
+function getCell(w,t,di,p,k){
+  k = k || key();
+  const sv=(((w&&w[t])||{})["d"+di]||{})[p]||{};
+  const c=Object.assign({s:sv.s,b:sv.b}, staticCell(t,di,p,k));
+  if(!c.x && sv.o) c.n=sv.o;
+  return c;
+}
+function cellOf(day,p){ return getCell(data,tab,day,p); }
+function render(){
+  tA.classList.toggle("on", tab==="adhan"); tI.classList.toggle("on", tab==="imamah");
+  const e = new Date(weekStart); e.setDate(e.getDate()+6);
+  weekLbl.textContent = "من "+fmt(weekStart)+" إلى "+fmt(e);
+  const ps = prayers();
+  let h = "<tr><th>اليوم</th>"+ps.map(p=>"<th>"+p+"</th>").join("")+"</tr>";
+  DAYS.forEach((d,di)=>{
+    h += "<tr><td class='day'>"+d+"</td>";
+    ps.forEach(p=>{
+      const c = cellOf(di,p);
+      const cls = c.x ? "blk" : c.s==="done" ? "ok" : c.s==="no" ? "no" : "";
+      h += "<td><div class='cell'><div class='nmbox "+cls+"'"+((c.x||!c.n)?"":" onclick=\"openM("+di+",'"+p+"')\"")+">"+(c.n?esc(c.n):"&nbsp;")+"</div>"
+        + (c.s==="no" && c.b ? "<div class='subtxt'>بديل: "+esc(c.b)+"</div>" : "")
+        + "</div></td>";
+    });
+    h += "</tr>";
+  });
+  tbl.innerHTML = h;
+}
+function setS(day,p,v){
+  const c = (data[tab]["d"+day]||{})[p] || {};
+  upd(day,p,'s', c.s===v ? '' : v);
+}
+let M=null;
+function openM(di,p){
+  M={di,p}; const c=cellOf(di,p);
+  mName.value=c.n||""; mSub.value=c.b||"";
+  mStep1.classList.remove("hide"); mStep2.classList.add("hide");
+  mTitle.textContent=DAYS[di]+" — "+p;
+  modal.classList.remove("hide");
+}
+function closeM(){ modal.classList.add("hide"); M=null; }
+function applyM(f){
+  const dk="d"+M.di, p=M.p;
+  data[tab][dk]=data[tab][dk]||{};
+  const c=data[tab][dk][p]=data[tab][dk][p]||{};
+  Object.entries(f).forEach(([k,v])=>{ v=(v||"").trim(); if(v) c[k]=v; else delete c[k]; });
+  if(c.s!=="no") delete c.b;
+  if(!Object.keys(c).length) delete data[tab][dk][p];
+  collectNames(data);
+  if(c.n) allNames.add(c.n); if(c.b) allNames.add(c.b); collectNames(data);
+  scheduleSave(); render();
+  if(!report.classList.contains("hide")) renderReport();
+  closeM();
+}
+function pick(s){
+  if(s==="done") applyM({s:"done",b:""});
+  else { mStep1.classList.add("hide"); mStep2.classList.remove("hide"); mSub.focus(); }
+}
+function saveSub(){ applyM({s:"no",b:mSub.value}); }
+function saveWeekOnly(){
+  const nm=mName.value.trim(); if(!nm) return;
+  const base=staticCell(tab,M.di,M.p,key()).n;
+  applyM({o: nm===base ? "" : nm});
+}
+async function setMain(){
+  const nm=mName.value.trim(); if(!nm) return;
+  const {di,p}=M, k=key(), dk="d"+di;
+  MAIN[tab]=MAIN[tab]||{}; MAIN[tab][p]=MAIN[tab][p]||{}; MAIN[tab][p][dk]=MAIN[tab][p][dk]||{};
+  MAIN[tab][p][dk][k]=nm;
+  allNames.add(nm);
+  try{ await api("/main/"+tab+"/"+encodeURIComponent(p)+"/"+dk+"/"+k,"PUT",nm); }catch(e){ msg("تعذر حفظ الاسم الرئيسي"); }
+  applyM({o:""});
+}
+function clearS(){ applyM({s:"",b:""}); }
+async function goWeek(){
+  msg("جاري التحميل...");
+  try{ await loadWeek(); msg(""); }catch(e){ msg("تعذر التحميل من Firebase — رمز الخطأ: "+e.message); data={adhan:{},imamah:{}}; }
+  render();
+}
+function shift(n){ weekStart.setDate(weekStart.getDate()+7*n); goWeek().then(()=>{ if(!report.classList.contains("hide")) refreshReport(); }); }
+function resetStates(){
+  if(!confirm("مسح حالات (تم / لم يتم) والبدلاء لهذا الأسبوع مع إبقاء الأسماء؟")) return;
+  ["adhan","imamah"].forEach(t=>vals(data[t]).forEach(ps=>vals(ps).forEach(c=>{delete c.s;delete c.b;})));
+  scheduleSave(); render();
+}
+
+// ===== تقرير الأشخاص =====
+let weeksCache = {};
+const HIDE_IN_REPORT = ["الشيخ نشأت"];
+function parseKey(k){ const [y,m,d]=k.split("-").map(Number); return new Date(y,m-1,d); }
+function getRange(){
+  if(range==="week"){ const e=new Date(weekStart); e.setDate(e.getDate()+6); return {from:new Date(weekStart),to:e}; }
+  if(range==="month"){ const v=rMonth.value||key().slice(0,7); const [y,m]=v.split("-").map(Number); return {from:new Date(y,m-1,1),to:new Date(y,m,0)}; }
+  const f=rFrom.value?parseKey(rFrom.value):new Date(weekStart), t=rTo.value?parseKey(rTo.value):new Date();
+  return f<=t ? {from:f,to:t} : {from:t,to:f};
+}
+function rangeKeys(r){
+  const out=[]; let d=startOfWeek(r.from);
+  while(d<=r.to && out.length<200){ out.push(fmt(d)); d=new Date(d); d.setDate(d.getDate()+7); }
+  return out;
+}
+async function fetchWeeks(keys){
+  const res = await Promise.all(keys.map(k=>api("/weeks/"+k).then(v=>[k,v]).catch(()=>[k,null])));
+  res.forEach(([k,v])=>{ if(v) weeksCache[k]=v; });
+}
+async function loadReportWeeks(){ await fetchWeeks(rangeKeys(getRange()).filter(k=>k!==key())); }
+async function refreshReport(){
+  try{ renderReport(); }catch(e){ repBody.innerHTML="<div class='r'>خطأ في التقرير: "+esc(e.message)+"</div>"; return; }
+  try{ await loadReportWeeks(); renderReport(); }catch(e){}
+}
+function setRange(r){
+  range=r;
+  rW.classList.toggle("on",r==="week"); rM.classList.toggle("on",r==="month"); rA.classList.toggle("on",r==="custom");
+  ctlM.classList.toggle("hide",r!=="month"); ctlC.classList.toggle("hide",r!=="custom");
+  if(r==="month" && !rMonth.value) rMonth.value = key().slice(0,7);
+  if(r==="custom" && !rFrom.value){ rFrom.value = key().slice(0,7)+"-01"; rTo.value = fmt(new Date()); }
+  refreshReport();
+}
+function toggleReport(){
+  const open = report.classList.toggle("hide")===false;
+  if(open){
+    repBody.innerHTML = "<div class='small'>جاري تجهيز التقرير...</div>";
+    refreshReport();
+    setTimeout(()=>report.scrollIntoView({behavior:"smooth",block:"start"}),50);
+  }
+}
+function renderReport(){
+  const r = getRange(), cur = key();
+  const W = Object.assign({}, weeksCache); W[cur] = data; // الأسبوع المعروض بأحدث بياناته
+  const keys = rangeKeys(r);
+  const st = {};
+  const S = n => st[n] = st[n] || {adhan:{d:0,n:0,b:0}, imamah:{d:0,n:0,b:0}};
+  keys.forEach(k=>{
+    const w = W[k]||{}, ws = parseKey(k);
+    ["adhan","imamah"].forEach(t=>{ const ps=t==="adhan"?P5:P3;
+      for(let di=0;di<7;di++){
+        const day = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate()+di);
+        if(day<r.from || day>r.to) continue;
+        ps.forEach(p=>{
+          const c=getCell(w,t,di,p,k);
+          if(c.n){ if(c.s==="done") S(c.n)[t].d++; else if(c.s==="no") S(c.n)[t].n++; }
+          if(c.s==="no" && c.b) S(c.b)[t].b++;
+        });
+      }
+    });
+  });
+  const known = new Set([...allNames, ...Object.keys(st)]);
+  Object.values(MAIN||{}).forEach(o=>Object.values(o).forEach(pp=>Object.values(pp).forEach(m=>Object.values(m).forEach(v=>{ if(v&&v!==X) known.add(v); }))));
+  const names = [...known].filter(n=>n && !HIDE_IN_REPORT.includes(n)).sort((a,b)=>a.localeCompare(b,"ar"));
+  const zero = {adhan:{d:0,n:0,b:0}, imamah:{d:0,n:0,b:0}};
+  const lbl = "من "+fmt(r.from)+" إلى "+fmt(r.to);
+  const pct = o => (o.d+o.n) ? Math.round(o.d*100/(o.d+o.n))+"%" : "—";
+  let h = "<div class='small' style='margin-bottom:6px'>"+lbl+"</div>";
+  h += "<h4 style='margin:10px 0 6px'>أولاً: الأساسي (تم / لم يتم)</h4>";
+  h += "<div class='sc'><table class='rt'><tr><th rowspan='2'>الاسم</th><th colspan='3'>الأذان</th><th colspan='3'>الإمامة</th></tr>"
+    + "<tr><th>تم</th><th>لم يتم</th><th>الالتزام</th><th>تم</th><th>لم يتم</th><th>الالتزام</th></tr>";
+  names.forEach(n=>{
+    const a=(st[n]||zero).adhan, i=(st[n]||zero).imamah;
+    h += "<tr><td class='nm'>"+esc(n)+"</td>"
+      +"<td class='g'>"+a.d+"</td><td class='r'>"+a.n+"</td><td>"+pct(a)+"</td>"
+      +"<td class='g'>"+i.d+"</td><td class='r'>"+i.n+"</td><td>"+pct(i)+"</td></tr>";
+  });
+  h += "</table></div><div class='small' style='margin-top:4px'>الالتزام = تم ÷ (تم + لم يتم)، وهو يخص الخانات التي هو فيها الأساسي فقط.</div>";
+  h += "<h4 style='margin:14px 0 6px'>ثانيًا: البديل (كم مرة قام بالعمل بدل غيره)</h4>";
+  h += "<div class='sc'><table class='rt'><tr><th>الاسم</th><th>أذان</th><th>إمامة</th><th>الإجمالي</th></tr>";
+  names.forEach(n=>{
+    const a=(st[n]||zero).adhan.b, i=(st[n]||zero).imamah.b;
+    h += "<tr><td class='nm'>"+esc(n)+"</td><td>"+a+"</td><td>"+i+"</td><td class='g'>"+(a+i)+"</td></tr>";
+  });
+  h += "</table></div>";
+  repBody.innerHTML = h;
+}
+
+function setTab(t){ tab=t; render(); }
+
+setInterval(async()=>{ if(dirty) return; try{ await loadWeek(); render(); }catch(e){} }, 20000);
+goWeek();
+</script>
+</body>
+</html>
